@@ -2,222 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================
-   CSS Variables — Liquid Glass Dark Premium
-   UI UX Pro Max: Liquid Glass + Hero-Centric
-   ============================================ */
 :root {
-  --background: #09090b;
-  --foreground: #fafaf9;
-  --muted: #a8a29e;
-  --border: rgba(255, 255, 255, 0.06);
-  --ring: rgba(202, 138, 4, 0.4);
-  --radius: 1rem;
-  --gold: #ca8a04;
-  --gold-light: #eab308;
+  --bg: #0a0a0b;
+  --fg: #fafafa;
+  --muted: #71717a;
+  --border: rgba(255,255,255,0.06);
 }
 
-/* ============================================
-   Base Layer
-   ============================================ */
 @layer base {
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-  }
-
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-inter), system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    line-height: 1.7;
   }
-
-  ::selection {
-    background: rgba(202, 138, 4, 0.25);
-    color: #fff;
-  }
-
-  /* Custom Scrollbar — premium thin */
-  ::-webkit-scrollbar {
-    width: 5px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(202, 138, 4, 0.2);
-    border-radius: 10px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(202, 138, 4, 0.4);
-  }
+  ::selection { background: rgba(190, 242, 100, 0.2); color: #fff; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(190,242,100,0.3); }
 }
 
-/* ============================================
-   Component Layer — Liquid Glass System
-   ============================================ */
 @layer components {
-  /* Liquid Glass — primary surface */
-  .liquid-glass {
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.05) 0%,
-      rgba(255, 255, 255, 0.015) 50%,
-      rgba(255, 255, 255, 0.03) 100%
-    );
-    backdrop-filter: blur(24px) saturate(1.2);
-    -webkit-backdrop-filter: blur(24px) saturate(1.2);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.02) inset,
-      0 4px 24px rgba(0, 0, 0, 0.3);
-  }
+  .container-x { @apply mx-auto max-w-8xl px-5 sm:px-6 lg:px-10; }
+  .section-py { @apply py-20 md:py-28 lg:py-36; }
 
-  /* Glass with hover morph effect */
-  .liquid-glass-hover {
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .liquid-glass-hover:hover {
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.02) 50%,
-      rgba(255, 255, 255, 0.05) 100%
-    );
-    border-color: rgba(202, 138, 4, 0.2);
-    transform: translateY(-4px) scale(1.01);
-    box-shadow:
-      0 0 0 1px rgba(202, 138, 4, 0.05) inset,
-      0 20px 60px rgba(0, 0, 0, 0.4),
-      0 0 40px rgba(202, 138, 4, 0.06);
-  }
-
-  /* Gold accent glow on hover */
-  .gold-glow-hover {
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .gold-glow-hover:hover {
-    box-shadow: 0 0 30px rgba(202, 138, 4, 0.15), 0 0 60px rgba(202, 138, 4, 0.05);
-    border-color: rgba(202, 138, 4, 0.3);
-  }
-
-  /* Gradient Text — gold */
-  .gradient-text-gold {
-    background: linear-gradient(135deg, #ca8a04 0%, #eab308 40%, #facc15 70%, #fef08a 100%);
+  /* Single accent system — electric lime */
+  .text-accent-gradient {
+    background: linear-gradient(135deg, #bef264, #84cc16);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Gradient Text — multi */
-  .gradient-text-multi {
-    background: linear-gradient(135deg, #fafaf9 0%, #eab308 50%, #ca8a04 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-accent text-zinc-950 font-medium text-sm transition-all duration-300;
+    @apply hover:brightness-110 active:scale-[0.98];
   }
 
-  /* Gold border gradient */
-  .gold-border {
-    position: relative;
-  }
-  .gold-border::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      135deg,
-      rgba(202, 138, 4, 0.4),
-      rgba(234, 179, 8, 0.1),
-      rgba(202, 138, 4, 0.3)
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/10 text-zinc-300 font-medium text-sm transition-all duration-300;
+    @apply hover:border-white/20 hover:text-white active:scale-[0.98];
   }
 
-  /* CTA button gradient */
-  .cta-btn {
-    background: linear-gradient(135deg, #ca8a04 0%, #eab308 100%);
-    color: #0c0a09;
-    font-weight: 600;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Card with subtle elevation — tinted shadow, not pure black */
+  .card-tinted {
+    @apply rounded-xl border border-white/[0.06] bg-white/[0.02];
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   }
-  .cta-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 40px rgba(202, 138, 4, 0.3), 0 0 80px rgba(202, 138, 4, 0.1);
-  }
-
-  /* Section patterns */
-  .section-container {
-    @apply mx-auto max-w-7xl px-5 sm:px-6 lg:px-8;
-  }
-
-  .section-padding {
-    @apply py-24 md:py-32 lg:py-36;
-  }
-
-  .section-title {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight;
-  }
-
-  .section-subtitle {
-    @apply text-base md:text-lg text-dark-200 max-w-2xl leading-relaxed;
-  }
-
-  /* Shimmer effect for loading/accents */
-  .shimmer {
-    background: linear-gradient(
-      90deg,
-      rgba(202, 138, 4, 0) 0%,
-      rgba(202, 138, 4, 0.15) 50%,
-      rgba(202, 138, 4, 0) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 3s linear infinite;
+  .card-tinted-hover {
+    @apply transition-all duration-300 hover:border-white/10 hover:bg-white/[0.04];
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
   }
 }
 
-/* ============================================
-   Utility Layer
-   ============================================ */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .bg-grid-premium {
+  .bg-grid-faint {
     background-image:
-      linear-gradient(rgba(202, 138, 4, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(202, 138, 4, 0.03) 1px, transparent 1px);
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
     background-size: 48px 48px;
-  }
-
-  .bg-dot-premium {
-    background-image: radial-gradient(rgba(202, 138, 4, 0.1) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-
-  .noise-overlay {
-    position: relative;
-  }
-  .noise-overlay::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
-    pointer-events: none;
-    opacity: 0.4;
   }
 }

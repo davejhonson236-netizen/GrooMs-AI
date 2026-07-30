@@ -1,52 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["cyrillic", "latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["cyrillic", "latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+import Providers from "./providers";
 
 export const metadata: Metadata = {
-  title: "GrooMs AI | AI-решения для бизнеса",
+  title: "GrooMs AI — AI agents, automation, platforms",
   description:
-    "Разрабатываю AI-агентов, автоматизирую процессы и создаю цифровые продукты, которые экономят время и увеличивают продажи.",
-  keywords: [
-    "AI",
-    "искусственный интеллект",
-    "автоматизация",
-    "разработка сайтов",
-    "AI-агенты",
-    "Telegram бот",
-    "SaaS",
-  ],
-  openGraph: {
-    title: "GrooMs AI | AI-решения для бизнеса",
-    description:
-      "Разрабатываю AI-агентов, автоматизирую процессы и создаю цифровые продукты.",
-    type: "website",
-    locale: "ru_RU",
-  },
+    "We build AI agents that replace repetitive work, automate business processes, and ship custom SaaS platforms.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className="dark">
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}
-      >
-        {children}
+    <html lang="ru" className={`${GeistSans.variable} ${GeistMono.variable} dark`}>
+      <body className="font-sans antialiased bg-zinc-950 text-zinc-50">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

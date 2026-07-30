@@ -1,68 +1,39 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Quote } from "lucide-react";
-
-const testimonials = [
-  {
-    text: "AI-агент, который разработал GrooMs AI, обрабатывает 80% обращений наших клиентов. Экономия на отделе поддержки — колоссальная.",
-    name: "Алексей Петров",
-    initial: "А",
-  },
-  {
-    text: "Автоматизация воронки продаж увеличила конверсию на 45%. Мы перестали терять заявки.",
-    name: "Мария Козлова",
-    initial: "М",
-  },
-  {
-    text: "GrooMs AI создал наш SaaS-продукт с нуля. От идеи до работающей платформы за 3 недели. Качество на уровне.",
-    name: "Дмитрий Волков",
-    initial: "Д",
-  },
-  {
-    text: "Сайт с AI-консультантом полностью изменил нашу воронку. Заявок стало в 3 раза больше.",
-    name: "Елена Смирнова",
-    initial: "Е",
-  },
-];
+import { motion, useReducedMotion } from "framer-motion";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function TestimonialsSection() {
+  const { t } = useI18n();
+  const reduce = useReducedMotion();
+
+  // Full-width quote strip — different layout family from bento/grid
   return (
-    <section id="testimonials" className="section-padding relative">
-      <div className="section-container">
-        <div className="text-center mb-20">
-          <h2 className="section-title">
-            Что говорят <span className="gradient-text-gold">клиенты</span>
-          </h2>
-          <p className="section-subtitle mt-5 mx-auto">
-            Результаты, которые говорят сами за себя.
-          </p>
-        </div>
+    <section className="section-py relative border-t border-white/[0.04]">
+      <div className="container-x">
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-16 max-w-xl">
+          {t.testimonials.title}
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {testimonials.map((t, i) => (
-            <motion.div
-              key={t.name}
-              initial={{ opacity: 0, y: 30 }}
+        <div className="flex flex-col gap-12 md:gap-16">
+          {t.testimonials.items.map((item, i) => (
+            <motion.blockquote
+              key={i}
+              initial={reduce ? false : { opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="liquid-glass liquid-glass-hover rounded-3xl p-8 md:p-10 relative overflow-hidden"
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.6, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              className={`${i % 2 === 1 ? "md:pl-24" : "md:pr-24"} max-w-4xl`}
             >
-              {/* Gold accent */}
-              <div className="absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-brand-600/20 to-transparent" />
-
-              <Quote className="w-8 h-8 text-brand-600/20 mb-5" />
-              <p className="text-foreground/85 leading-relaxed text-sm mb-7">
-                &ldquo;{t.text}&rdquo;
+              <p className="text-xl md:text-2xl font-medium tracking-tight leading-snug text-zinc-200">
+                &ldquo;{item.quote}&rdquo;
               </p>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-brand-600/10 border border-brand-600/20 flex items-center justify-center text-brand-400 font-semibold text-sm">
-                  {t.initial}
-                </div>
-                <span className="text-sm font-medium text-dark-200">{t.name}</span>
-              </div>
-            </motion.div>
+              <footer className="mt-4 flex items-center gap-3">
+                <span className="text-sm font-medium text-zinc-300">{item.author}</span>
+                <span className="text-xs text-zinc-600">·</span>
+                <span className="text-sm text-zinc-500">{item.role}</span>
+              </footer>
+            </motion.blockquote>
           ))}
         </div>
       </div>

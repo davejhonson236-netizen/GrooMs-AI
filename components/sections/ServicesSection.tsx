@@ -1,57 +1,72 @@
 "use client";
 
-import { Bot, Workflow, Globe, Layers } from "lucide-react";
-import ServiceCard from "@/components/misc/ServiceCard";
-
-const services = [
-  {
-    icon: <Bot className="w-7 h-7" />,
-    title: "AI-агенты и AI-кураторы",
-    description:
-      "Разрабатываю интеллектуальных AI-агентов, которые работают вместо сотрудников 24/7. Консультация клиентов, обработка заявок, сопровождение и выполнение многоэтапных задач.",
-    tags: ["Консультация клиентов", "Обработка заявок", "Ответы на вопросы", "Сопровождение"],
-  },
-  {
-    icon: <Workflow className="w-7 h-7" />,
-    title: "Автоматизация бизнес-процессов",
-    description:
-      "Автоматизирую рутинные задачи, чтобы ваш бизнес работал быстрее и эффективнее. CRM, email, мессенджеры, документооборот, API-интеграции.",
-    tags: ["CRM-системы", "Google Sheets", "Электронная почта", "Telegram"],
-  },
-  {
-    icon: <Globe className="w-7 h-7" />,
-    title: "Разработка сайтов",
-    description:
-      "Создаю современные сайты с акцентом на дизайн, скорость и конверсию. Лендинги, корпоративные сайты, портфолио, AI-интегрированные веб-приложения.",
-    tags: ["Лендинги", "Корпоративные", "Портфолио", "AI-сайты"],
-  },
-  {
-    icon: <Layers className="w-7 h-7" />,
-    title: "Разработка платформ",
-    description:
-      "Разрабатываю платформы под ваш бизнес: CRM/ERP, клиентские порталы, SaaS, маркетплейсы, панели управления, AI-сервисы.",
-    tags: ["CRM/ERP", "SaaS", "Маркетплейсы", "Порталы"],
-  },
-];
+import { motion, useReducedMotion } from "framer-motion";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function ServicesSection() {
-  return (
-    <section id="services" className="section-padding relative">
-      <div className="section-container">
-        <div className="text-center mb-20">
-          <h2 className="section-title">
-            Что я <span className="gradient-text-gold">делаю</span>
-          </h2>
-          <p className="section-subtitle mt-5 mx-auto">
-            Помогаю бизнесу внедрять AI-решения, автоматизировать процессы и
-            создавать цифровые продукты, которые увеличивают продажи.
-          </p>
-        </div>
+  const { t } = useI18n();
+  const reduce = useReducedMotion();
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {services.map((service, i) => (
-            <ServiceCard key={service.title} index={i} {...service} />
-          ))}
+  // 4 services of different weight — asymmetric bento, NOT 4 equal cards
+  // AI Agents = hero (large), others = secondary
+  const items = [
+    { key: "agents", span: "md:col-span-2 md:row-span-2", featured: true },
+    { key: "automation", span: "", featured: false },
+    { key: "web", span: "", featured: false },
+    { key: "platforms", span: "md:col-span-2", featured: false },
+  ];
+
+  return (
+    <section id="services" className="section-py relative">
+      <div className="container-x">
+        {/* No eyebrow — headline alone is enough */}
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-12 max-w-xl">
+          {t.services.title}
+        </h2>
+
+        {/* Asymmetric bento — 3 cols, varied cell sizes */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+          {items.map((item, i) => {
+            const data = (t.services.items as Record<string, { name: string; desc: string }>)[item.key];
+            return (
+              <motion.div
+                key={item.key}
+                initial={reduce ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className={`${item.span} card-tinted card-tinted-hover rounded-xl p-6 md:p-8 flex flex-col`}
+              >
+                {/* Featured cell gets accent treatment */}
+                {item.featured && (
+                  <div className="absolute top-6 right-6 w-2 h-2 rounded-full bg-accent animate-pulse" />
+                )}
+
+                <div className={`${item.featured ? "text-5xl" : ""} font-mono text-xs text-zinc-500 mb-4`}>
+                  0{i + 1}
+                </div>
+
+                <h3 className={`font-semibold tracking-tight mb-2 ${item.featured ? "text-2xl md:text-3xl" : "text-lg"}`}>
+                  {data.name}
+                </h3>
+
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  {data.desc}
+                </p>
+
+                {/* Featured cell gets tag chips */}
+                {item.featured && (
+                  <div className="mt-auto pt-6 flex flex-wrap gap-2">
+                    {["Telegram", "WhatsApp", "GPT-4", "Claude"].map((tag) => (
+                      <span key={tag} className="px-2.5 py-1 text-xs font-mono text-zinc-400 rounded border border-white/[0.06]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

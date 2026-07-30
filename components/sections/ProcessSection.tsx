@@ -1,101 +1,49 @@
 "use client";
 
-import { motion } from "framer-motion";
-
-const steps = [
-  {
-    number: "01",
-    title: "Анализ",
-    description: "Погружаюсь в ваш бизнес: изучаю процессы, боли, цели.",
-    duration: "1-2 дня",
-  },
-  {
-    number: "02",
-    title: "Проектирование",
-    description: "Разрабатываю архитектуру: схемы интеграций, прототипы, ТЗ.",
-    duration: "2-5 дней",
-  },
-  {
-    number: "03",
-    title: "Разработка",
-    description: "Пишу код, настраиваю AI-агентов, интегрирую системы.",
-    duration: "1-4 недели",
-  },
-  {
-    number: "04",
-    title: "Запуск",
-    description: "Тестирование, деплой, обучение вашей команды.",
-    duration: "1-3 дня",
-  },
-  {
-    number: "05",
-    title: "Поддержка",
-    description: "Мониторинг, доработки, оптимизация.",
-    duration: "Постоянно",
-  },
-];
+import { motion, useReducedMotion } from "framer-motion";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function ProcessSection() {
+  const { t } = useI18n();
+  const reduce = useReducedMotion();
+
+  // Horizontal timeline — different layout family from services bento
+  const steps = [1, 2, 3, 4].map((n) => ({
+    num: String(n).padStart(2, "0"),
+    ...(t.process.steps as Record<number, { name: string; desc: string }>)[n],
+  }));
+
   return (
-    <section id="process" className="section-padding relative">
-      <div className="section-container">
-        <div className="text-center mb-20">
-          <h2 className="section-title">
-            Мой <span className="gradient-text-gold">процесс</span>
-          </h2>
-          <p className="section-subtitle mt-5 mx-auto">
-            Проверенный workflow, который гарантирует результат.
-          </p>
-        </div>
+    <section id="process" className="section-py relative border-t border-white/[0.04]">
+      <div className="container-x">
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-16 max-w-xl">
+          {t.process.title}
+        </h2>
 
-        <div className="relative max-w-4xl mx-auto">
-          {/* Vertical line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-brand-600/40 via-brand-600/15 to-transparent md:-translate-x-px" />
+        {/* Horizontal scroll on mobile, grid on desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
+          {steps.map((step, i) => (
+            <motion.div
+              key={i}
+              initial={reduce ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="relative"
+            >
+              {/* Connecting line — desktop only */}
+              {i < steps.length - 1 && (
+                <div className="hidden md:block absolute top-8 left-[60%] right-[-40%] h-px bg-gradient-to-r from-white/10 to-transparent" />
+              )}
 
-          <div className="flex flex-col gap-16">
-            {steps.map((step, i) => {
-              const isLeft = i % 2 === 0;
-              return (
-                <motion.div
-                  key={step.number}
-                  initial={{ opacity: 0, x: isLeft ? -30 : 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative flex items-start gap-6"
-                >
-                  {/* Desktop layout */}
-                  <div className={`hidden md:block w-1/2 ${isLeft ? "text-right pr-12" : "text-left pl-12 order-2"}`}>
-                    <span className="text-5xl font-bold text-brand-600/15 font-mono tracking-tighter">
-                      {step.number}
-                    </span>
-                    <h3 className="text-xl font-semibold mt-2">{step.title}</h3>
-                    <p className="text-dark-300 mt-2 text-sm leading-relaxed">{step.description}</p>
-                    <span className="inline-block mt-4 px-4 py-1.5 text-xs rounded-full bg-brand-600/10 text-brand-400 border border-brand-600/20 font-medium">
-                      {step.duration}
-                    </span>
-                  </div>
+              <div className="w-12 h-12 rounded-lg border border-white/[0.08] flex items-center justify-center font-mono text-sm text-accent mb-5">
+                {step.num}
+              </div>
 
-                  {/* Center dot */}
-                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-brand-600 border-2 border-dark-800 z-10 mt-2 shadow-lg shadow-brand-600/30" />
-
-                  {/* Mobile layout */}
-                  <div className="md:hidden flex gap-5">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-full bg-brand-600/10 border border-brand-600/20 flex items-center justify-center text-brand-400 font-mono text-sm font-bold">
-                      {step.number}
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold">{step.title}</h3>
-                      <p className="text-dark-300 mt-1 text-sm">{step.description}</p>
-                      <span className="inline-block mt-3 px-3 py-1 text-xs rounded-full bg-brand-600/10 text-brand-400 border border-brand-600/20">
-                        {step.duration}
-                      </span>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+              <h3 className="font-medium text-base mb-2">{step.name}</h3>
+              <p className="text-sm text-zinc-500 leading-relaxed">{step.desc}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

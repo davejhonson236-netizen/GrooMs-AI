@@ -1,0 +1,67 @@
+{
+  "nav": {
+    "services": "Services",
+    "work": "Work",
+    "process": "Process",
+    "contact": "Contact"
+  },
+  "hero": {
+    "headline": "AI agents that work while you sleep",
+    "subtext": "Replacing routine with intelligent agents. Automating processes. Building platforms.",
+    "cta": "Start a project"
+  },
+  "services": {
+    "title": "What we do",
+    "items": {
+      "agents": {
+        "name": "AI Agents",
+        "desc": "Virtual employees 24/7 — consultation, request processing, customer support in Telegram and WhatsApp."
+      },
+      "automation": {
+        "name": "Automation",
+        "desc": "CRM, email, messengers, document flow. We eliminate manual routine and accelerate processes."
+      },
+      "web": {
+        "name": "Websites",
+        "desc": "Landing pages and corporate sites focused on conversion. From prototype to launch in 5 days."
+      },
+      "platforms": {
+        "name": "SaaS Platforms",
+        "desc": "CRM/ERP, client portals, marketplaces. Custom architecture for your business."
+      }
+    }
+  },
+  "process": {
+    "title": "How we work",
+    "steps": {
+      "1": { "name": "Discovery", "desc": "Studying business processes and pain points" },
+      "2": { "name": "Prototype", "desc": "Schemas, architecture, specs" },
+      "3": { "name": "Build", "desc": "Code, AI agents, integrations" },
+      "4": { "name": "Launch", "desc": "Testing, deploy, training" }
+    }
+  },
+  "testimonials": {
+    "title": "Results",
+    "items": [
+      { "quote": "AI agent handles 80% of inquiries. Massive savings on support.", "author": "Alexey Petrov", "role": "CEO, TechCorp" },
+      { "quote": "Conversion grew by 45%. We stopped losing leads.", "author": "Maria Kozlova", "role": "Head of Sales" },
+      { "quote": "SaaS platform from scratch in 3 weeks. Enterprise quality.", "author": "Dmitry Volkov", "role": "Founder" }
+    ]
+  },
+  "contact": {
+    "title": "Start a project",
+    "subtext": "Tell me about your task. I'll respond within 24 hours.",
+    "name": "Name",
+    "messenger": "Messenger",
+    "projectType": "Project type",
+    "budget": "Budget",
+    "message": "Message",
+    "submit": "Send",
+    "success": "Sent! I'll reach out soon."
+  },
+  "footer": {
+    "tagline": "AI solutions for business",
+    "location": "Kazakhstan · Working worldwide",
+    "rights": "All rights reserved"
+  }
+}

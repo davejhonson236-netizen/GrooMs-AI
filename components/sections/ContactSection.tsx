@@ -1,215 +1,158 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useI18n } from "@/lib/i18n/context";
 import { Send, CheckCircle2, Loader2 } from "lucide-react";
 
-const messengerOptions = [
-  { value: "whatsapp", label: "WhatsApp" },
-  { value: "telegram", label: "Telegram" },
-  { value: "twitter", label: "X (Twitter)" },
-  { value: "facebook", label: "Facebook" },
-  { value: "instagram", label: "Instagram" },
-];
-
-const projectTypes = [
-  { value: "ai-agent", label: "AI-агент для бизнеса" },
-  { value: "automation", label: "Автоматизация процессов" },
-  { value: "website", label: "Разработка сайта" },
-  { value: "platform", label: "Разработка платформы / SaaS" },
-  { value: "other", label: "Другое" },
-];
-
-const budgetOptions = [
-  { value: "under-1000", label: "До $1,000" },
-  { value: "1000-5000", label: "$1,000 — $5,000" },
-  { value: "5000-15000", label: "$5,000 — $15,000" },
-  { value: "15000-50000", label: "$15,000 — $50,000" },
-  { value: "50000-plus", label: "$50,000+" },
-  { value: "unspecified", label: "Пока не определился" },
-];
-
 export default function ContactSection() {
-  const [form, setForm] = useState({
-    name: "",
-    messenger: "",
-    projectType: "",
-    budget: "",
-    message: "",
-  });
+  const { t, lang } = useI18n();
+  const reduce = useReducedMotion();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [form, setForm] = useState({ name: "", messenger: "", projectType: "", budget: "", message: "" });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("loading");
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-
-      if (!res.ok) throw new Error("Ошибка отправки");
-
+      if (!res.ok) throw new Error();
       setStatus("success");
       setForm({ name: "", messenger: "", projectType: "", budget: "", message: "" });
-      setTimeout(() => setStatus("idle"), 5000);
+      setTimeout(() => setStatus("idle"), 4000);
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 5000);
+      setTimeout(() => setStatus("idle"), 4000);
     }
   };
 
-  const updateField = (field: string, value: string) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
-  };
+  const inputCls =
+    "w-full px-4 py-3 rounded-lg bg-white/[0.02] border border-white/[0.06] text-white placeholder:text-zinc-600 focus:outline-none focus:border-accent/30 focus:ring-1 focus:ring-accent/20 transition-all text-sm";
 
-  const inputClasses =
-    "w-full px-5 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-foreground placeholder:text-dark-400 focus:outline-none focus:border-brand-600/40 focus:ring-1 focus:ring-brand-600/20 transition-all duration-300 text-sm";
+  const messengerOpts = lang === "ru"
+    ? ["Telegram", "WhatsApp", "X (Twitter)", "Facebook", "Instagram"]
+    : ["Telegram", "WhatsApp", "X (Twitter)", "Facebook", "Instagram"];
 
+  const projectOpts = lang === "ru"
+    ? ["AI-агент", "Автоматизация", "Сайт", "SaaS-платформа", "Другое"]
+    : ["AI Agent", "Automation", "Website", "SaaS Platform", "Other"];
+
+  const budgetOpts = lang === "ru"
+    ? ["До $1K", "$1K–$5K", "$5K–$15K", "$15K–$50K", "$50K+", "Не определился"]
+    : ["Under $1K", "$1K–$5K", "$5K–$15K", "$15K–$50K", "$50K+", "Not sure"];
+
+  // Asymmetric layout — form left, info right (different from standard centered form)
   return (
-    <section id="contact" className="section-padding relative">
-      <div className="section-container max-w-2xl">
-        <div className="text-center mb-14">
-          <h2 className="section-title">
-            Начать <span className="gradient-text-gold">проект</span>
-          </h2>
-          <p className="section-subtitle mt-5 mx-auto">
-            Расскажите о вашем проекте. Я отвечу в течение 24 часов.
-          </p>
-        </div>
-
-        <motion.form
-          onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="liquid-glass rounded-3xl p-8 md:p-10 space-y-6 relative overflow-hidden"
-        >
-          {/* Top accent */}
-          <div className="absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-brand-600/20 to-transparent" />
-
-          {/* Name */}
+    <section id="contact" className="section-py relative border-t border-white/[0.04]">
+      <div className="container-x">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
+          {/* Left — heading + info */}
           <div>
-            <label className="block text-sm font-medium mb-2.5 text-dark-200">
-              Имя <span className="text-brand-500">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              value={form.name}
-              onChange={(e) => updateField("name", e.target.value)}
-              className={inputClasses}
-              placeholder="Ваше имя"
-            />
-          </div>
-
-          {/* Two columns */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label className="block text-sm font-medium mb-2.5 text-dark-200">
-                Мессенджер <span className="text-brand-500">*</span>
-              </label>
-              <select
-                required
-                value={form.messenger}
-                onChange={(e) => updateField("messenger", e.target.value)}
-                className={inputClasses}
-              >
-                <option value="" disabled>Выберите</option>
-                {messengerOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-dark-800">
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2.5 text-dark-200">
-                Бюджет
-              </label>
-              <select
-                value={form.budget}
-                onChange={(e) => updateField("budget", e.target.value)}
-                className={inputClasses}
-              >
-                <option value="" disabled>Выберите</option>
-                {budgetOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-dark-800">
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Project type */}
-          <div>
-            <label className="block text-sm font-medium mb-2.5 text-dark-200">
-              Тип проекта <span className="text-brand-500">*</span>
-            </label>
-            <select
-              required
-              value={form.projectType}
-              onChange={(e) => updateField("projectType", e.target.value)}
-              className={inputClasses}
-            >
-              <option value="" disabled>Выберите услугу</option>
-              {projectTypes.map((opt) => (
-                <option key={opt.value} value={opt.value} className="bg-dark-800">
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Message */}
-          <div>
-            <label className="block text-sm font-medium mb-2.5 text-dark-200">
-              Сообщение <span className="text-brand-500">*</span>
-            </label>
-            <textarea
-              required
-              rows={5}
-              value={form.message}
-              onChange={(e) => updateField("message", e.target.value)}
-              className={`${inputClasses} resize-none`}
-              placeholder="Расскажите о вашем проекте..."
-            />
-          </div>
-
-          {/* Submit */}
-          <button
-            type="submit"
-            disabled={status === "loading"}
-            className="w-full flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl cta-btn text-base font-semibold disabled:opacity-50"
-          >
-            {status === "loading" ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                Отправка...
-              </>
-            ) : status === "success" ? (
-              <>
-                <CheckCircle2 className="w-4 h-4" />
-                Отправлено!
-              </>
-            ) : (
-              <>
-                <Send className="w-4 h-4" />
-                Отправить заявку
-              </>
-            )}
-          </button>
-
-          {status === "error" && (
-            <p className="text-center text-sm text-red-400">
-              Произошла ошибка. Попробуйте ещё раз.
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
+              {t.contact.title}
+            </h2>
+            <p className="text-zinc-400 max-w-md leading-relaxed mb-10">
+              {t.contact.subtext}
             </p>
-          )}
-        </motion.form>
+
+            <div className="flex flex-col gap-3">
+              <a href="https://t.me/Grrrrrrmsssssss" target="_blank" rel="noopener noreferrer"
+                className="text-sm text-zinc-300 hover:text-accent transition-colors font-mono">
+                → @Grrrrrrmsssssss
+              </a>
+              <p className="text-sm text-zinc-500 font-mono">
+                → {lang === "ru" ? "Казахстан · По всему миру" : "Kazakhstan · Worldwide"}
+              </p>
+            </div>
+          </div>
+
+          {/* Right — form */}
+          <motion.form
+            onSubmit={handleSubmit}
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-5"
+          >
+            <div>
+              <label className="block text-xs font-mono text-zinc-500 mb-2 uppercase tracking-wider">
+                {t.contact.name} *
+              </label>
+              <input type="text" required value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className={inputCls} placeholder={lang === "ru" ? "Иван" : "John"} />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-mono text-zinc-500 mb-2 uppercase tracking-wider">
+                  {t.contact.messenger}
+                </label>
+                <select value={form.messenger}
+                  onChange={(e) => setForm({ ...form, messenger: e.target.value })}
+                  className={inputCls}>
+                  <option value="" disabled className="bg-zinc-900">—</option>
+                  {messengerOpts.map((o) => <option key={o} value={o} className="bg-zinc-900">{o}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-mono text-zinc-500 mb-2 uppercase tracking-wider">
+                  {t.contact.budget}
+                </label>
+                <select value={form.budget}
+                  onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                  className={inputCls}>
+                  <option value="" disabled className="bg-zinc-900">—</option>
+                  {budgetOpts.map((o) => <option key={o} value={o} className="bg-zinc-900">{o}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-mono text-zinc-500 mb-2 uppercase tracking-wider">
+                {t.contact.projectType}
+              </label>
+              <select value={form.projectType}
+                onChange={(e) => setForm({ ...form, projectType: e.target.value })}
+                className={inputCls}>
+                <option value="" disabled className="bg-zinc-900">—</option>
+                {projectOpts.map((o) => <option key={o} value={o} className="bg-zinc-900">{o}</option>)}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-mono text-zinc-500 mb-2 uppercase tracking-wider">
+                {t.contact.message} *
+              </label>
+              <textarea required rows={4} value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className={`${inputCls} resize-none`}
+                placeholder={lang === "ru" ? "Расскажите о проекте..." : "Tell me about your project..."} />
+            </div>
+
+            <button type="submit" disabled={status === "loading"}
+              className="btn-primary w-full justify-center">
+              {status === "loading" ? (
+                <><Loader2 className="w-4 h-4 animate-spin" /> {lang === "ru" ? "Отправка..." : "Sending..."}</>
+              ) : status === "success" ? (
+                <><CheckCircle2 className="w-4 h-4" /> {t.contact.success}</>
+              ) : (
+                <><Send className="w-4 h-4" /> {t.contact.submit}</>
+              )}
+            </button>
+
+            {status === "error" && (
+              <p className="text-sm text-red-400 text-center">
+                {lang === "ru" ? "Ошибка. Попробуйте ещё раз." : "Error. Try again."}
+              </p>
+            )}
+          </motion.form>
+        </div>
       </div>
     </section>
   );
