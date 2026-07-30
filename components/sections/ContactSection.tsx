@@ -54,10 +54,10 @@ export default function ContactSection() {
 
       setStatus("success");
       setForm({ name: "", messenger: "", projectType: "", budget: "", message: "" });
-      setTimeout(() => setStatus("idle"), 4000);
+      setTimeout(() => setStatus("idle"), 5000);
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 4000);
+      setTimeout(() => setStatus("idle"), 5000);
     }
   };
 
@@ -65,14 +65,17 @@ export default function ContactSection() {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
+  const inputClasses =
+    "w-full px-5 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-foreground placeholder:text-dark-400 focus:outline-none focus:border-brand-600/40 focus:ring-1 focus:ring-brand-600/20 transition-all duration-300 text-sm";
+
   return (
     <section id="contact" className="section-padding relative">
       <div className="section-container max-w-2xl">
-        <div className="text-center mb-12">
+        <div className="text-center mb-14">
           <h2 className="section-title">
-            Начать <span className="gradient-text">проект</span>
+            Начать <span className="gradient-text-gold">проект</span>
           </h2>
-          <p className="section-subtitle mt-4">
+          <p className="section-subtitle mt-5 mx-auto">
             Расскажите о вашем проекте. Я отвечу в течение 24 часов.
           </p>
         </div>
@@ -82,54 +85,76 @@ export default function ContactSection() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="glass rounded-2xl p-8 space-y-5"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="liquid-glass rounded-3xl p-8 md:p-10 space-y-6 relative overflow-hidden"
         >
+          {/* Top accent */}
+          <div className="absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-brand-600/20 to-transparent" />
+
           {/* Name */}
           <div>
-            <label className="block text-sm font-medium mb-2">
-              Имя <span className="text-red-400">*</span>
+            <label className="block text-sm font-medium mb-2.5 text-dark-200">
+              Имя <span className="text-brand-500">*</span>
             </label>
             <input
               type="text"
               required
               value={form.name}
               onChange={(e) => updateField("name", e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-foreground placeholder:text-dark-200 focus:outline-none focus:border-brand-600/50 focus:ring-1 focus:ring-brand-600/30 transition-all text-sm"
+              className={inputClasses}
               placeholder="Ваше имя"
             />
           </div>
 
-          {/* Messenger */}
-          <div>
-            <label className="block text-sm font-medium mb-2">
-              Мессенджер / Соцсеть <span className="text-red-400">*</span>
-            </label>
-            <select
-              required
-              value={form.messenger}
-              onChange={(e) => updateField("messenger", e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-foreground focus:outline-none focus:border-brand-600/50 focus:ring-1 focus:ring-brand-600/30 transition-all text-sm appearance-none"
-            >
-              <option value="" disabled>Выберите платформу</option>
-              {messengerOptions.map((opt) => (
-                <option key={opt.value} value={opt.value} className="bg-dark-800">
-                  {opt.label}
-                </option>
-              ))}
-            </select>
+          {/* Two columns */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-sm font-medium mb-2.5 text-dark-200">
+                Мессенджер <span className="text-brand-500">*</span>
+              </label>
+              <select
+                required
+                value={form.messenger}
+                onChange={(e) => updateField("messenger", e.target.value)}
+                className={inputClasses}
+              >
+                <option value="" disabled>Выберите</option>
+                {messengerOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value} className="bg-dark-800">
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2.5 text-dark-200">
+                Бюджет
+              </label>
+              <select
+                value={form.budget}
+                onChange={(e) => updateField("budget", e.target.value)}
+                className={inputClasses}
+              >
+                <option value="" disabled>Выберите</option>
+                {budgetOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value} className="bg-dark-800">
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           {/* Project type */}
           <div>
-            <label className="block text-sm font-medium mb-2">
-              Тип проекта <span className="text-red-400">*</span>
+            <label className="block text-sm font-medium mb-2.5 text-dark-200">
+              Тип проекта <span className="text-brand-500">*</span>
             </label>
             <select
               required
               value={form.projectType}
               onChange={(e) => updateField("projectType", e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-foreground focus:outline-none focus:border-brand-600/50 focus:ring-1 focus:ring-brand-600/30 transition-all text-sm appearance-none"
+              className={inputClasses}
             >
               <option value="" disabled>Выберите услугу</option>
               {projectTypes.map((opt) => (
@@ -140,34 +165,17 @@ export default function ContactSection() {
             </select>
           </div>
 
-          {/* Budget */}
-          <div>
-            <label className="block text-sm font-medium mb-2">Бюджет</label>
-            <select
-              value={form.budget}
-              onChange={(e) => updateField("budget", e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-foreground focus:outline-none focus:border-brand-600/50 focus:ring-1 focus:ring-brand-600/30 transition-all text-sm appearance-none"
-            >
-              <option value="" disabled>Выберите диапазон</option>
-              {budgetOptions.map((opt) => (
-                <option key={opt.value} value={opt.value} className="bg-dark-800">
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
           {/* Message */}
           <div>
-            <label className="block text-sm font-medium mb-2">
-              Сообщение <span className="text-red-400">*</span>
+            <label className="block text-sm font-medium mb-2.5 text-dark-200">
+              Сообщение <span className="text-brand-500">*</span>
             </label>
             <textarea
               required
               rows={5}
               value={form.message}
               onChange={(e) => updateField("message", e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-foreground placeholder:text-dark-200 focus:outline-none focus:border-brand-600/50 focus:ring-1 focus:ring-brand-600/30 transition-all text-sm resize-none"
+              className={`${inputClasses} resize-none`}
               placeholder="Расскажите о вашем проекте..."
             />
           </div>
@@ -176,7 +184,7 @@ export default function ContactSection() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-cta-gradient text-white font-medium hover:shadow-xl hover:shadow-brand-600/30 disabled:opacity-50 transition-all duration-300"
+            className="w-full flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl cta-btn text-base font-semibold disabled:opacity-50"
           >
             {status === "loading" ? (
               <>
@@ -191,7 +199,7 @@ export default function ContactSection() {
             ) : (
               <>
                 <Send className="w-4 h-4" />
-                Отправить
+                Отправить заявку
               </>
             )}
           </button>

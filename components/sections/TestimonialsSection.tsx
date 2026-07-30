@@ -30,34 +30,37 @@ export default function TestimonialsSection() {
   return (
     <section id="testimonials" className="section-padding relative">
       <div className="section-container">
-        <div className="text-center mb-16">
+        <div className="text-center mb-20">
           <h2 className="section-title">
-            Что говорят <span className="gradient-text">клиенты</span>
+            Что говорят <span className="gradient-text-gold">клиенты</span>
           </h2>
-          <p className="section-subtitle mt-4">
+          <p className="section-subtitle mt-5 mx-auto">
             Результаты, которые говорят сами за себя.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {testimonials.map((t, i) => (
             <motion.div
               key={t.name}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="glass glass-hover rounded-2xl p-8"
+              transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="liquid-glass liquid-glass-hover rounded-3xl p-8 md:p-10 relative overflow-hidden"
             >
-              <Quote className="w-8 h-8 text-brand-600/30 mb-4" />
-              <p className="text-foreground/90 leading-relaxed italic mb-6">
+              {/* Gold accent */}
+              <div className="absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-brand-600/20 to-transparent" />
+
+              <Quote className="w-8 h-8 text-brand-600/20 mb-5" />
+              <p className="text-foreground/85 leading-relaxed text-sm mb-7">
                 &ldquo;{t.text}&rdquo;
               </p>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-brand-600/20 flex items-center justify-center text-brand-400 font-semibold text-sm">
+                <div className="w-10 h-10 rounded-full bg-brand-600/10 border border-brand-600/20 flex items-center justify-center text-brand-400 font-semibold text-sm">
                   {t.initial}
                 </div>
-                <span className="text-sm font-medium">{t.name}</span>
+                <span className="text-sm font-medium text-dark-200">{t.name}</span>
               </div>
             </motion.div>
           ))}

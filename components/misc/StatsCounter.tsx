@@ -15,7 +15,7 @@ export default function StatsCounter({
   end,
   suffix = "",
   prefix = "",
-  duration = 2,
+  duration = 2.5,
   label,
 }: StatsCounterProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -31,7 +31,7 @@ export default function StatsCounter({
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      const ease = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+      const ease = 1 - Math.pow(1 - progress, 4); // easeOutQuart
       setCount(Math.floor(ease * end));
 
       if (progress < 1) {
@@ -48,15 +48,17 @@ export default function StatsCounter({
       ref={ref}
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6 }}
-      className="text-center"
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="text-center group"
     >
-      <div className="text-4xl md:text-5xl lg:text-6xl font-bold font-mono gradient-text">
+      <div className="text-5xl md:text-6xl lg:text-7xl font-bold font-mono gradient-text-gold tracking-tight">
         {prefix}
         {count}
         {suffix}
       </div>
-      <div className="mt-2 text-sm md:text-base text-dark-100">{label}</div>
+      <div className="mt-3 text-sm text-dark-300 font-medium uppercase tracking-widest">
+        {label}
+      </div>
     </motion.div>
   );
 }

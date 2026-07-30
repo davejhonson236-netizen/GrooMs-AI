@@ -22,33 +22,36 @@ export default function ServiceCard({
     <motion.div
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
       className="group relative"
     >
       <div
         className={cn(
-          "glass glass-hover rounded-2xl p-8 h-full",
-          "flex flex-col gap-6"
+          "liquid-glass liquid-glass-hover rounded-3xl p-8 md:p-10 h-full",
+          "flex flex-col gap-6 relative overflow-hidden"
         )}
       >
+        {/* Gold accent line at top */}
+        <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-brand-600/30 to-transparent" />
+
         {/* Icon */}
-        <div className="w-14 h-14 rounded-xl bg-brand-600/10 flex items-center justify-center text-brand-400 group-hover:scale-110 transition-transform duration-300">
+        <div className="w-14 h-14 rounded-2xl bg-brand-600/10 border border-brand-600/20 flex items-center justify-center text-brand-400 group-hover:scale-110 group-hover:bg-brand-600/15 transition-all duration-500">
           {icon}
         </div>
 
         {/* Content */}
-        <div>
-          <h3 className="text-xl font-semibold mb-3">{title}</h3>
-          <p className="text-dark-100 leading-relaxed">{description}</p>
+        <div className="flex-1">
+          <h3 className="text-xl font-semibold mb-3 tracking-tight">{title}</h3>
+          <p className="text-dark-300 leading-relaxed text-sm">{description}</p>
         </div>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-2 mt-auto">
+        <div className="flex flex-wrap gap-2">
           {tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1.5 text-xs rounded-full bg-brand-600/10 text-brand-300 border border-brand-600/20"
+              className="px-3 py-1.5 text-xs rounded-full bg-white/[0.03] text-dark-200 border border-white/[0.06] font-medium"
             >
               {tag}
             </span>

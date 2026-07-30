@@ -23,14 +23,14 @@ const services = [
     title: "Разработка сайтов",
     description:
       "Создаю современные сайты с акцентом на дизайн, скорость и конверсию. Лендинги, корпоративные сайты, портфолио, AI-интегрированные веб-приложения.",
-    tags: ["Лендинги", "Корпоративные сайты", "Портфолио", "Сайты услуг"],
+    tags: ["Лендинги", "Корпоративные", "Портфолио", "AI-сайты"],
   },
   {
     icon: <Layers className="w-7 h-7" />,
     title: "Разработка платформ",
     description:
-      "Разрабатываю платформы под ваш бизнес: CRM/ERP, клиентские порталы, SaaS, маркетплейсы, панели управления, AI-сервисы. Индивидуально и масштабируемо.",
-    tags: ["CRM/ERP-системы", "Клиентские порталы", "SaaS-платформы", "Маркетплейсы"],
+      "Разрабатываю платформы под ваш бизнес: CRM/ERP, клиентские порталы, SaaS, маркетплейсы, панели управления, AI-сервисы.",
+    tags: ["CRM/ERP", "SaaS", "Маркетплейсы", "Порталы"],
   },
 ];
 
@@ -38,18 +38,17 @@ export default function ServicesSection() {
   return (
     <section id="services" className="section-padding relative">
       <div className="section-container">
-        <div className="text-center mb-16">
+        <div className="text-center mb-20">
           <h2 className="section-title">
-            Что я <span className="gradient-text">делаю</span>
+            Что я <span className="gradient-text-gold">делаю</span>
           </h2>
-          <p className="section-subtitle mt-4">
+          <p className="section-subtitle mt-5 mx-auto">
             Помогаю бизнесу внедрять AI-решения, автоматизировать процессы и
-            создавать цифровые продукты, которые экономят время и увеличивают
-            продажи.
+            создавать цифровые продукты, которые увеличивают продажи.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {services.map((service, i) => (
             <ServiceCard key={service.title} index={i} {...service} />
           ))}

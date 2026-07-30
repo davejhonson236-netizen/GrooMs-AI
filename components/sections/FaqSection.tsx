@@ -23,19 +23,19 @@ const faqs = [
   },
   {
     q: "Работаете с клиентами из других стран?",
-    a: "Да, работаю удалённо с клиентами по всему миру. Основная локация — Казахстан, но проекты реализую для компаний из СНГ, Европы и США. Общение на русском и английском языках.",
+    a: "Да, работаю удалённо с клиентами по всему миру. Основная локация — Казахстан, но проекты реализую для компаний из СНГ, Европы и США.",
   },
   {
     q: "Что происходит после запуска?",
-    a: "После запуска я предоставляю поддержку: мониторинг работы, исправление багов, оптимизация производительности, доработки по запросу. Первые 2 недели — бесплатная поддержка.",
+    a: "После запуска я предоставляю поддержку: мониторинг, исправление багов, оптимизация, доработки. Первые 2 недели — бесплатная поддержка.",
   },
   {
     q: "Можно ли интегрировать с текущими системами?",
-    a: "Да, интеграция с существующими системами — одна из ключевых компетенций. Работаю с CRM, мессенджерами, платёжными системами, ERP, Google Sheets, email и любыми API.",
+    a: "Да, интеграция с существующими системами — ключевая компетенция. Работаю с CRM, мессенджерами, платёжными системами, ERP, Google Sheets, email и любыми API.",
   },
   {
-    q: "Нужно ли мне техническое знание для работы с AI?",
-    a: "Нет, всё будет настроено под вас. Я создаю понятные интерфейсы и обучаю вашу команду. AI-агенты работают в привычных мессенджерах (Telegram, WhatsApp), а не в сложных панелях.",
+    q: "Нужно ли мне техническое знание?",
+    a: "Нет, всё будет настроено под вас. AI-агенты работают в привычных мессенджерах (Telegram, WhatsApp), а не в сложных панелях. Я обучаю вашу команду.",
   },
 ];
 
@@ -47,7 +47,7 @@ export default function FaqSection() {
       <div className="section-container max-w-3xl">
         <div className="text-center mb-16">
           <h2 className="section-title">
-            Часто задаваемые <span className="gradient-text">вопросы</span>
+            Часто задаваемые <span className="gradient-text-gold">вопросы</span>
           </h2>
         </div>
 
@@ -58,16 +58,16 @@ export default function FaqSection() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="glass rounded-xl overflow-hidden"
+              transition={{ duration: 0.4, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              className="liquid-glass rounded-2xl overflow-hidden"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full flex items-center justify-between p-5 text-left hover:bg-white/[0.02] transition-colors"
+                className="w-full flex items-center justify-between p-6 text-left hover:bg-white/[0.02] transition-colors duration-300"
               >
                 <span className="text-sm font-medium pr-4">{faq.q}</span>
                 <ChevronDown
-                  className={`w-5 h-5 text-dark-100 flex-shrink-0 transition-transform duration-300 ${
+                  className={`w-4 h-4 text-dark-400 flex-shrink-0 transition-transform duration-300 ${
                     openIndex === i ? "rotate-180" : ""
                   }`}
                 />
@@ -78,9 +78,9 @@ export default function FaqSection() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <div className="px-5 pb-5 text-sm text-dark-100 leading-relaxed">
+                    <div className="px-6 pb-6 text-sm text-dark-300 leading-relaxed">
                       {faq.a}
                     </div>
                   </motion.div>

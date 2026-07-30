@@ -3,15 +3,18 @@
 @tailwind utilities;
 
 /* ============================================
-   CSS Variables — Dark Premium Theme
+   CSS Variables — Liquid Glass Dark Premium
+   UI UX Pro Max: Liquid Glass + Hero-Centric
    ============================================ */
 :root {
-  --background: #050508;
-  --foreground: #f8f9fa;
-  --muted: #8a8aa0;
+  --background: #09090b;
+  --foreground: #fafaf9;
+  --muted: #a8a29e;
   --border: rgba(255, 255, 255, 0.06);
-  --ring: rgba(108, 92, 231, 0.5);
-  --radius: 0.75rem;
+  --ring: rgba(202, 138, 4, 0.4);
+  --radius: 1rem;
+  --gold: #ca8a04;
+  --gold-light: #eab308;
 }
 
 /* ============================================
@@ -24,6 +27,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -33,124 +37,187 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    line-height: 1.7;
   }
 
   ::selection {
-    background: rgba(108, 92, 231, 0.3);
+    background: rgba(202, 138, 4, 0.25);
     color: #fff;
   }
 
-  /* Custom Scrollbar */
+  /* Custom Scrollbar — premium thin */
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 5px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(108, 92, 231, 0.3);
-    border-radius: 3px;
+    background: rgba(202, 138, 4, 0.2);
+    border-radius: 10px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(108, 92, 231, 0.5);
+    background: rgba(202, 138, 4, 0.4);
   }
 }
 
 /* ============================================
-   Component Layer — Reusable Utilities
+   Component Layer — Liquid Glass System
    ============================================ */
 @layer components {
-  /* Glassmorphism */
-  .glass {
+  /* Liquid Glass — primary surface */
+  .liquid-glass {
     background: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.05) 0%,
-      rgba(255, 255, 255, 0.02) 100%
+      rgba(255, 255, 255, 0.015) 50%,
+      rgba(255, 255, 255, 0.03) 100%
     );
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(24px) saturate(1.2);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
     border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+      0 4px 24px rgba(0, 0, 0, 0.3);
   }
 
-  .glass-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Glass with hover morph effect */
+  .liquid-glass-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .glass-hover:hover {
+  .liquid-glass-hover:hover {
     background: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.03) 100%
+      rgba(255, 255, 255, 0.02) 50%,
+      rgba(255, 255, 255, 0.05) 100%
     );
-    border-color: rgba(108, 92, 231, 0.3);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(108, 92, 231, 0.15);
+    border-color: rgba(202, 138, 4, 0.2);
+    transform: translateY(-4px) scale(1.01);
+    box-shadow:
+      0 0 0 1px rgba(202, 138, 4, 0.05) inset,
+      0 20px 60px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(202, 138, 4, 0.06);
   }
 
-  /* Gradient Text */
-  .gradient-text {
-    background: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 50%, #00CEC9 100%);
+  /* Gold accent glow on hover */
+  .gold-glow-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .gold-glow-hover:hover {
+    box-shadow: 0 0 30px rgba(202, 138, 4, 0.15), 0 0 60px rgba(202, 138, 4, 0.05);
+    border-color: rgba(202, 138, 4, 0.3);
+  }
+
+  /* Gradient Text — gold */
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #ca8a04 0%, #eab308 40%, #facc15 70%, #fef08a 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .gradient-text-purple {
-    background: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
+  /* Gradient Text — multi */
+  .gradient-text-multi {
+    background: linear-gradient(135deg, #fafaf9 0%, #eab308 50%, #ca8a04 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .gradient-border {
+  /* Gold border gradient */
+  .gold-border {
     position: relative;
   }
-  .gradient-border::before {
+  .gold-border::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgba(108, 92, 231, 0.5), rgba(0, 206, 201, 0.3));
+    background: linear-gradient(
+      135deg,
+      rgba(202, 138, 4, 0.4),
+      rgba(234, 179, 8, 0.1),
+      rgba(202, 138, 4, 0.3)
+    );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
   }
 
-  /* Section spacing */
+  /* CTA button gradient */
+  .cta-btn {
+    background: linear-gradient(135deg, #ca8a04 0%, #eab308 100%);
+    color: #0c0a09;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(202, 138, 4, 0.3), 0 0 80px rgba(202, 138, 4, 0.1);
+  }
+
+  /* Section patterns */
   .section-container {
-    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto max-w-7xl px-5 sm:px-6 lg:px-8;
   }
 
   .section-padding {
-    @apply py-20 md:py-28 lg:py-32;
+    @apply py-24 md:py-32 lg:py-36;
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight;
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight;
   }
 
   .section-subtitle {
-    @apply text-lg text-dark-100 max-w-2xl mx-auto;
+    @apply text-base md:text-lg text-dark-200 max-w-2xl leading-relaxed;
+  }
+
+  /* Shimmer effect for loading/accents */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(202, 138, 4, 0) 0%,
+      rgba(202, 138, 4, 0.15) 50%,
+      rgba(202, 138, 4, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
   }
 }
 
 /* ============================================
-   Utility Layer — Tiny Helpers
+   Utility Layer
    ============================================ */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 
-  .bg-grid {
-    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 40px 40px;
+  .bg-grid-premium {
+    background-image:
+      linear-gradient(rgba(202, 138, 4, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(202, 138, 4, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
-  .bg-dot {
-    background-image: radial-gradient(rgba(108, 92, 231, 0.15) 1px, transparent 1px);
-    background-size: 24px 24px;
+  .bg-dot-premium {
+    background-image: radial-gradient(rgba(202, 138, 4, 0.1) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .noise-overlay {
+    position: relative;
+  }
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
   }
 }
